@@ -1,0 +1,373 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-expense-tracker-api",
+    "name": "Expense Tracker API",
+    "description": "REST API for the MERN Expense Tracker (Express + MongoDB + JWT).\n\n**Setup**\n1. Import this collection and `Local.postman_environment.json`.\n2. Select environment **Expense Tracker — Local**.\n3. Run **Auth → Register** (once) or **Login** — the token is saved to `token` automatically.\n4. Run **Categories → List categories** — the first category id is saved to `categoryId` (optional).\n5. Use **Expenses** / **Incomes** / **Reports** — ids `expenseId` / `incomeId` are filled when you run the corresponding **List** requests (optional).\n\nMultipart requests (create expense/income with file) are easiest to duplicate in Postman and attach a file in the **Body → form-data** tab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "expenseId", "value": "" },
+    { "key": "incomeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  try {",
+                  "    const j = pm.response.json();",
+                  "    if (j.token) {",
+                  "      pm.collectionVariables.set('token', j.token);",
+                  "      pm.environment.set('token', j.token);",
+                  "    }",
+                  "  } catch (e) {}",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman User\",\n  \"email\": \"postman.user@example.com\",\n  \"password\": \"secret12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  try {",
+                  "    const j = pm.response.json();",
+                  "    if (j.token) {",
+                  "      pm.collectionVariables.set('token', j.token);",
+                  "      pm.environment.set('token', j.token);",
+                  "    }",
+                  "  } catch (e) {}",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"postman.user@example.com\",\n  \"password\": \"secret12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Protected",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          { "key": "token", "value": "{{token}}", "type": "string" }
+        ]
+      },
+      "item": [
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "List categories",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "  try {",
+                      "    const arr = pm.response.json();",
+                      "    if (Array.isArray(arr) && arr.length && arr[0]._id) {",
+                      "      pm.collectionVariables.set('categoryId', arr[0]._id);",
+                      "      pm.environment.set('categoryId', arr[0]._id);",
+                      "    }",
+                      "  } catch (e) {}",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/categories"
+              },
+              "response": []
+            },
+            {
+              "name": "Create category",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"From Postman\",\n  \"color\": \"#5b9cfa\"\n}"
+                },
+                "url": "{{baseUrl}}/api/categories"
+              },
+              "response": []
+            },
+            {
+              "name": "Update category",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"From Postman (updated)\",\n  \"color\": \"#22c55e\"\n}"
+                },
+                "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete category",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Expenses",
+          "item": [
+            {
+              "name": "List expenses",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "  try {",
+                      "    const arr = pm.response.json();",
+                      "    if (Array.isArray(arr) && arr.length && arr[0]._id) {",
+                      "      pm.collectionVariables.set('expenseId', arr[0]._id);",
+                      "      pm.environment.set('expenseId', arr[0]._id);",
+                      "    }",
+                      "  } catch (e) {}",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/expenses"
+              },
+              "response": []
+            },
+            {
+              "name": "Create expense (JSON — use form-data for receipt)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "amount", "value": "25.99", "type": "text" },
+                    { "key": "category", "value": "{{categoryId}}", "type": "text" },
+                    { "key": "description", "value": "API test expense", "type": "text" },
+                    {
+                      "key": "date",
+                      "value": "2026-05-14T12:00:00.000Z",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": "{{baseUrl}}/api/expenses"
+              },
+              "response": []
+            },
+            {
+              "name": "Update expense",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "amount", "value": "30.00", "type": "text" },
+                    { "key": "category", "value": "{{categoryId}}", "type": "text" },
+                    { "key": "description", "value": "Updated via Postman", "type": "text" },
+                    {
+                      "key": "date",
+                      "value": "2026-05-14T15:00:00.000Z",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete expense",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Incomes",
+          "item": [
+            {
+              "name": "List incomes",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "  try {",
+                      "    const arr = pm.response.json();",
+                      "    if (Array.isArray(arr) && arr.length && arr[0]._id) {",
+                      "      pm.collectionVariables.set('incomeId', arr[0]._id);",
+                      "      pm.environment.set('incomeId', arr[0]._id);",
+                      "    }",
+                      "  } catch (e) {}",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/incomes"
+              },
+              "response": []
+            },
+            {
+              "name": "Create income",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "amount", "value": "1500", "type": "text" },
+                    { "key": "source", "value": "Salary", "type": "text" },
+                    { "key": "description", "value": "API test income", "type": "text" },
+                    {
+                      "key": "date",
+                      "value": "2026-05-01T10:00:00.000Z",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": "{{baseUrl}}/api/incomes"
+              },
+              "response": []
+            },
+            {
+              "name": "Update income",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "amount", "value": "1600", "type": "text" },
+                    { "key": "source", "value": "Salary", "type": "text" },
+                    { "key": "description", "value": "Updated via Postman", "type": "text" },
+                    {
+                      "key": "date",
+                      "value": "2026-05-01T10:00:00.000Z",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": "{{baseUrl}}/api/incomes/{{incomeId}}"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete income",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/incomes/{{incomeId}}"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Reports",
+          "item": [
+            {
+              "name": "Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/reports/summary"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

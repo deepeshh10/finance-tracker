@@ -1,0 +1,458 @@
+/* ─── Theme tokens ─── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0c10;
+  --bg-elevated: #12151c;
+  --surface: #161b24;
+  --card: #1a2029;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef2f7;
+  --muted: rgba(238, 242, 247, 0.58);
+  --accent: #5b9cfa;
+  --accent-soft: rgba(91, 156, 250, 0.14);
+  --income: #4ade80;
+  --income-soft: rgba(74, 222, 128, 0.12);
+  --expense: #f87171;
+  --expense-soft: rgba(248, 113, 113, 0.12);
+  --nav-bg: rgba(10, 12, 16, 0.88);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --particle-link: #6b8cce;
+  --particle-dot: #a8c7ff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.55);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --income: #15803d;
+  --income-soft: rgba(22, 163, 74, 0.1);
+  --expense: #b91c1c;
+  --expense-soft: rgba(185, 28, 28, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --particle-link: #94a3b8;
+  --particle-dot: #64748b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Auth */
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.auth-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.auth-card-brand .material-icons {
+  font-size: 1.75rem;
+  color: var(--accent);
+}
+
+.auth-card h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.auth-card .subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.45;
+}
+
+.auth-card a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+.form-control,
+.form-select {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+  border-color: var(--accent);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+}
+
+/* App shell */
+.app-navbar {
+  background: var(--nav-bg) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .nav-text {
+  color: var(--text) !important;
+}
+
+.app-navbar .navbar-toggler {
+  border-color: var(--border);
+}
+
+.app-navbar .navbar-toggler-icon {
+  filter: invert(0);
+}
+
+[data-theme="dark"] .app-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.period-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.period-bar .btn-group .btn {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-color: var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.period-bar .btn-check:checked + .btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.period-range-label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.statement-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.25rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.statement-box .statement-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+
+.statement-box .statement-period {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.statement-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.statement-row.statement-row--divider {
+  border-bottom: 1px solid var(--border);
+}
+
+.statement-row.statement-net {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.statement-row .line-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.statement-row .line-amount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statement-row .line-amount--income {
+  color: var(--income);
+}
+
+.statement-row .line-amount--expense {
+  color: var(--expense);
+}
+
+.statement-row.statement-net .line-label {
+  font-size: 0.8rem;
+}
+
+.statement-row.statement-net .line-amount--positive {
+  color: var(--income);
+}
+
+.statement-row.statement-net .line-amount--negative {
+  color: var(--expense);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.minimal-tabs .nav-link {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.45rem 1rem;
+}
+
+.minimal-tabs .nav-link.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.table-app {
+  margin: 0;
+  font-size: 0.875rem;
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-striped-bg: var(--accent-soft);
+  --bs-table-hover-bg: var(--accent-soft);
+}
+
+.table-app thead th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted) !important;
+  font-weight: 700;
+  border-color: var(--border) !important;
+  padding: 0.65rem 1rem;
+  white-space: nowrap;
+}
+
+.table-app tbody td {
+  border-color: var(--border) !important;
+  padding: 0.65rem 1rem;
+  vertical-align: middle;
+}
+
+.text-income {
+  color: var(--income) !important;
+}
+
+.text-expense {
+  color: var(--expense) !important;
+}
+
+.panel-subheading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.table-app .text-muted {
+  color: var(--muted) !important;
+}
+
+.empty-inline {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.modal-content.modal-surface {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.modal-surface .modal-header,
+.modal-surface .modal-footer {
+  border-color: var(--border);
+}
+
+.modal-surface .btn-close {
+  filter: invert(0.5);
+}
+
+[data-theme="dark"] .modal-surface .btn-close {
+  filter: invert(1);
+}
+
+.modal-surface .form-control,
+.modal-surface .form-select,
+.modal-surface .input-group-text {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.react-datepicker {
+  font-family: inherit !important;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+.react-datepicker__header {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day {
+  color: var(--text) !important;
+}
+
+.react-datepicker__day:hover {
+  background: var(--accent-soft) !important;
+}
+
+.react-datepicker__day--selected {
+  background: var(--accent) !important;
+}
+
+.material-icons {
+  vertical-align: middle;
+  font-size: 1.125rem;
+}
+
+.material-icons.md-18 {
+  font-size: 1.125rem;
+}
+
+.toast-alert {
+  animation: toast-in 0.22s ease;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
